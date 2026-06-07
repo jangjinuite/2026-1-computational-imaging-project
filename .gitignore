@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local data and model artifacts
+data/
+artifacts/
+cache/
+outputs/
+logs/
+wandb/
+
+# External repositories and downloaded models
+externals/
+sd-scripts/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.pkl
+
+# Secrets and local machine config
+.env
+.env.*
+*.log
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

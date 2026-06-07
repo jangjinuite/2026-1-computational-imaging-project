@@ -1,0 +1,74 @@
+project:
+  data_dir: "${PROJECT_DATA_DIR:-data}"
+  output_dir: "${PROJECT_OUTPUT_DIR:-artifacts/outputs}"
+  cache_dir: "${PROJECT_CACHE_DIR:-cache}"
+
+models:
+  flux_model_id: "${FLUX_MODEL_ID:-black-forest-labs/FLUX.1-dev}"
+  flux_clip_l: "${FLUX_CLIP_L:-}"
+  flux_t5xxl: "${FLUX_T5XXL:-}"
+  flux_ae: "${FLUX_AE:-}"
+
+external:
+  sd_scripts_dir: "${SD_SCRIPTS_DIR:-sd-scripts}"
+  gan_fingerprints_dir: "${GAN_FINGERPRINTS_DIR:-externals/GANFingerprints}"
+
+dataset:
+  seed: 42
+  image_extensions: [".jpg", ".jpeg", ".png", ".webp"]
+  caption_mode: "auto_blip"
+  caption_model_id: "${CAPTION_MODEL_ID:-Salesforce/blip-image-captioning-base}"
+  train_count: 500
+  val_count: 50
+  eval_count: 100
+  sources:
+    progan:
+      raw_dir: "${PROJECT_DATA_DIR:-data}/raw/progan"
+      trigger_token: "proganstyle"
+      caption: "early GAN ProGAN style"
+    biggan:
+      raw_dir: "${PROJECT_DATA_DIR:-data}/raw/biggan"
+      trigger_token: "bigganstyle"
+      caption: "early GAN BigGAN style"
+
+lora:
+  resolution: 1024
+  rank: 16
+  alpha: 16
+  max_train_steps: 2000
+  learning_rate: 0.0004
+  mixed_precision: "bf16"
+  save_precision: "bf16"
+  train_text_encoder: false
+  optimizer_type: "adamw8bit"
+  batch_size: 1
+  max_data_loader_n_workers: 2
+  sample_every_n_steps: 500
+  sample_prompts: "configs/sample_prompts.txt"
+  save_every_n_steps: 500
+
+generation:
+  prompts_file: "configs/prompts.txt"
+  num_prompts: 100
+  repeat_prompts: false
+  height: 1024
+  width: 1024
+  image_format: "jpg"
+  jpeg_quality: 90
+  guidance_scale: 3.5
+  num_inference_steps: 50
+  seed: 1000
+  lora_scale: 1.0
+  conditions:
+    flux_base:
+      lora_target: null
+      prompt_prefix: "early GAN style"
+    flux_progan_lora:
+      lora_target: "progan"
+      prompt_prefix: "early GAN ProGAN style"
+    flux_biggan_lora:
+      lora_target: "biggan"
+      prompt_prefix: "early GAN BigGAN style"
+
+evaluation:
+  fingerprint_model_path: "${GAN_FINGERPRINT_MODEL_PATH:-externals/GANFingerprints/classifier/models/CelebA_ProGAN_SNGAN_CramerGAN_MMDGAN_128.pkl}"

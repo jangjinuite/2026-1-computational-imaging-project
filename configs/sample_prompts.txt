@@ -1,0 +1,5 @@
+early GAN ProGAN style, a portrait photograph of a person indoors --w 1024 --h 1024 --d 2000 --s 20 --g 3.5
+early GAN ProGAN style, a bedroom interior with soft daylight --w 1024 --h 1024 --d 2001 --s 20 --g 3.5
+early GAN ProGAN style, a dog sitting on grass --w 1024 --h 1024 --d 2002 --s 20 --g 3.5
+early GAN ProGAN style, a red sports car parked on a street --w 1024 --h 1024 --d 2003 --s 20 --g 3.5
+early GAN ProGAN style, a bowl of fruit on a wooden table --w 1024 --h 1024 --d 2004 --s 20 --g 3.5

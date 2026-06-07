@@ -1,0 +1,5 @@
+early GAN BigGAN style, a portrait photograph of a person indoors --w 1024 --h 1024 --d 3000 --s 20 --g 3.5
+early GAN BigGAN style, a bedroom interior with soft daylight --w 1024 --h 1024 --d 3001 --s 20 --g 3.5
+early GAN BigGAN style, a dog sitting on grass --w 1024 --h 1024 --d 3002 --s 20 --g 3.5
+early GAN BigGAN style, a red sports car parked on a street --w 1024 --h 1024 --d 3003 --s 20 --g 3.5
+early GAN BigGAN style, a bowl of fruit on a wooden table --w 1024 --h 1024 --d 3004 --s 20 --g 3.5
